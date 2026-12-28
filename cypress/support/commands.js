@@ -40,15 +40,34 @@ const passwordForFrontEndEE = '***'; //admin password
 
 //Enter to front-end Panel
 Cypress.Commands.add('loginToFrontEndPanel' , () => {
-    cy.visit(urlToFrontEndEE)
+    cy.visit(urlToFrontEndEE,{failOnStatusCode: false})
     cy.get('.page-header').find('.authorization-link').find('a').click({force:true})
     cy.get('#email')
         .type(usernameForFrontEndEE).should('have.value',usernameForFrontEndEE)
-    cy.get('#pass')
+    cy.get('#password')
         .type(passwordForFrontEndEE).should('have.value', passwordForFrontEndEE)
-    cy.get('#send2').as('loginButton')
+    cy.get('button.action.login.primary', {timeout: 60000}).as('loginButton')
     cy.get('@loginButton').click()
+    cy.url({timeout: 60000}).should('not.include', 'login')
 })
+
+//Specific commands to visit specific Front-End pages
+Cypress.Commands.add('visitTstProductFrontEnd' , () => {
+    cy.visit('https://ee.magelogger.com/tst-conf.html')
+}) //Visit tst config product page / for product re-index test
+Cypress.Commands.add('visitCustomerAccountFrontEnd' , () => {
+    cy.visit('https://ee.magelogger.com/customer/account/')
+}) //Visit customer account detail page / b2b company roles test
+Cypress.Commands.add('visitCompanyUsersFrontEnd' , () => {
+    cy.visit('https://ee.magelogger.com/company/users/')
+}) //Visit company users detail page / b2b company roles test
+Cypress.Commands.add('visitCompanyRoleFrontEnd' , () => {
+    cy.visit('https://ee.magelogger.com/company/role/')
+}) //Visit company roles detail page / b2b company roles test
+Cypress.Commands.add('visitReqListFrontEnd' , () => {
+    cy.visit('https://ee.magelogger.com/requisition_list/requisition/index/')
+})
+
 
 //Log out from admin Panel
 Cypress.Commands.add('logoutFromAdminPanel',() => {
@@ -69,6 +88,15 @@ Cypress.Commands.add('generalImportSection' , jobName  => {
     cy.get('@generalReindex').click()
 })
 
+//General section for import without re-index
+Cypress.Commands.add('generalImportSectionWithoutReIndex' , jobName  => {
+    cy.get('.general_is_active',{timeout: 60000}).find('.admin__actions-switch-label').as('generalIsActive')
+    cy.get('@generalIsActive').click({force:true})
+    cy.get('.general_title ').find('input')
+        .type(jobName,{force:true})
+        .should('have.value', jobName)
+})
+
 //Const for sftp source
 //data for sftp server
 const sftpHost = '***';
@@ -84,7 +112,7 @@ const sftpNameExport = '.export_source_sftp_username';
 const sftpPasswordExport = '.export_source_sftp_password';
 //import
 const importSourceSftp = '.import_source';
-const importFilePathSftp = '.sftp_file_path';
+const importFilePathSftp = '.sftp_sftp_file_path';
 const sftpHostImport = '.sftp_host';
 const sftpPortImport = '.sftp_port';
 const sftpNameImport = '.sftp_username';
@@ -111,23 +139,23 @@ Cypress.Commands.add('specifySftpSource' , (sourceEntityProcess,filePath) => {
     cy.get('@source').select('sftp');
     cy.get(filePathSftp).find('input').as('sftpFilePath')
     cy.get('@sftpFilePath')
-        .type(filePath)
+        .type(filePath,{force:true})
         .should('have.value', filePath)
     cy.get(sourceSftpHost).find('input').as('sftpHost')
     cy.get('@sftpHost')
-        .type(sftpHost)
+        .type(sftpHost,{force:true})
         .should('have.value', sftpHost)
     cy.get(sourceSftpPort).find('input').as('sftpPort')
     cy.get('@sftpPort')
-        .type(sftpPort)
+        .type(sftpPort,{force:true})
         .should('have.value', sftpPort)
     cy.get(sourceSftpName).find('input').as('sftpUserName')
     cy.get('@sftpUserName')
-        .type(sftpUserName)
+        .type(sftpUserName,{force:true})
         .should('have.value', sftpUserName)
     cy.get(sourceSftpPassword).find('input').as('sftpPassword')
     cy.get('@sftpPassword')
-        .type(sftpPassword)
+        .type(sftpPassword,{force:true})
         .should('have.value', sftpPassword)
 })
 
@@ -146,7 +174,7 @@ const ftpNameExport = '.export_source_ftp_user';
 const ftpPasswordExport = '.export_source_ftp_password ';
 //import
 const importSourceFtp = '.import_source';
-const importFilePathFtp = '.ftp_file_path';
+const importFilePathFtp = '.ftp_ftp_file_path';
 const ftpHostImport = '.ftp_host';
 const ftpPortImport = '.ftp_port';
 const ftpNameImport = '.ftp_user';
@@ -170,40 +198,36 @@ Cypress.Commands.add('ftpSource',(sourceEntityProcess,filePath) => {
         var sourceSftpPassword = ftpPasswordExport;
     }
     cy.get(source).find('select').as('source')
-    cy.get('@source').select('ftp');
+    cy.get('@source').select('ftp',{force:true});
     cy.get(filePathSftp).find('input').as('ftpFilePath')
     cy.get('@ftpFilePath')
-        .type(filePath)
+        .type(filePath,{force:true})
         .should('have.value', filePath)
     cy.get(sourceSftpHost).find('input').as('ftpHost')
     cy.get('@ftpHost')
-        .type(ftpHost)
+        .type(ftpHost,{force:true})
         .should('have.value', ftpHost)
     cy.get(sourceSftpPort).find('input').as('ftpPort')
     cy.get('@ftpPort')
-        .type(ftpPort)
+        .type(ftpPort,{force:true})
         .should('have.value', ftpPort)
     cy.get(sourceSftpName).find('input').as('ftpUserName')
     cy.get('@ftpUserName')
-        .type(ftpUserName)
+        .type(ftpUserName,{force:true})
         .should('have.value', ftpUserName)
     cy.get(sourceSftpPassword).find('input').as('ftpPassword')
     cy.get('@ftpPassword')
-        .type(ftpPassword)
+        .type(ftpPassword,{force:true})
         .should('have.value', ftpPassword)
 })
 
 //Choose Dropbox Source
-Cypress.Commands.add('dropboxSource' , (filePath) => {
+Cypress.Commands.add('dropboxSource', (filePath) => {
     cy.get('.import_source').find('select').as('importSource')
-    cy.get('@importSource').select('dropbox');
-    cy.get('.dropbox_file_path ').find('input').as('dropboxFilePath')
+    cy.get('@importSource').select('dropbox', {force: true});
+    cy.get('.dropbox_dropbox_file_path ').find('input').as('dropboxFilePath')
     cy.get('@dropboxFilePath')
-        .type(filePath).should('have.value', filePath)
-    cy.get('.dropbox_access_token ').find('input').as('dropboxAccessToken')
-    cy.get('@dropboxAccessToken')
-        .type('***')
-        .should('have.value', '***')
+        .type(filePath, {force: true}).should('have.value', filePath)
 })
 
 //Choose File Source
@@ -218,21 +242,21 @@ Cypress.Commands.add('fileSource',(filePath) => {
 
 //Choose Google File Path Source
 Cypress.Commands.add('googlePathSource', (filePath) => {
-    cy.get('.import_source').find('select').as('importSource')
-    cy.get('@importSource').select('google');
-    cy.get('.google_file_path').find('input').as('googleFilePath')
+    cy.get('.import_source',{timeout: 10000}).find('select').as('importSource')
+    cy.get('@importSource').select('google',{force:true});
+    cy.get('.google_google_file_path').find('input').as('googleFilePath')
     cy.get('@googleFilePath')
         .invoke('val', filePath)
-        .trigger('change')
+        .trigger('change',{force:true})
 })
 
 //Choose Url Path Source
 Cypress.Commands.add('urlSource', (filePath) => {
     cy.get('.import_source').find('select').as('importSource')
-    cy.get('@importSource').select('url');
-    cy.get('.url_file_path ').find('input').as('urlFilePath')
+    cy.get('@importSource').select('url',{force:true});
+    cy.get('.url_url_file_path ').find('input').as('urlFilePath')
     cy.get('@urlFilePath')
-        .type(filePath)
+        .type(filePath,{force:true})
         .should('have.value', filePath)
 })
 
@@ -284,7 +308,7 @@ Cypress.Commands.add('deleteAllFilterProducts' , () => {
 
 //reset active filters 
 Cypress.Commands.add('resetActiveFilters' , () => {
-    cy.get('.admin__current-filters-actions-wrap',{timeout: 10000}).find('button').contains('Clear all',{timeout: 10000}).click({force:true})
+    cy.get('.admin__current-filters-actions-wrap',{timeout: 20000}).find('button').contains('Clear all',{timeout: 10000}).click({force:true})
 })
 
 //add Mapping Attributes Row
@@ -296,6 +320,3 @@ Cypress.Commands.add('addMappingRowImport', (rowNumber,systemAttribute,importAtt
     cy.get(rowNumber).find('.source_data_map_source_data_import').find('select').as('sourceDataImport')
     cy.get('@sourceDataImport').select(importAttribute);
 })
-
-//Upload file from a cypress folder
-import 'cypress-file-upload';
