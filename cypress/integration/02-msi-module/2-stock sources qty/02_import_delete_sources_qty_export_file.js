@@ -26,7 +26,7 @@ context('Import Stock Sources Qty Delete Export File 2', () => {
         cy.get('@behaviorBehavior').select('delete');
 
         //specify Import Source section
-        cy.specifySftpSource('importSftp','/var/www/alex/files/test/export_stock_sources_qty.csv')
+        cy.specifySftpSource('importSftp','magento/export_stock_sources_qty.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()

@@ -1,4 +1,4 @@
-context('Import Quotes', () => {
+context('Import Quotes Delete Export File 4', () => {
     it('delete - export file - csv - sftp - new job', () => {
         //login
         cy.loginToAdminPanel('ee')
@@ -12,7 +12,7 @@ context('Import Quotes', () => {
         cy.get('@addJobButton').click()
 
         //specify general section
-        cy.generalImportSection('Quotes Import - export file - delete - csv - sftp')
+        cy.generalImportSectionWithoutReIndex('Quotes Import - export file - delete - csv - sftp')
 
         //specify Import Settings section
         cy.get('.fieldset_settings').find('.fieldset-wrapper-title').as('fieldsetSettings')
@@ -26,7 +26,7 @@ context('Import Quotes', () => {
         cy.get('@behaviorBehavior').select('delete');
 
         //specify Import Source section
-        cy.specifySftpSource('importSftp','/var/www/alex/files/test/export_quote.csv')
+        cy.specifySftpSource('importSftp','/home/ftpuser/magento/export_quote_filter.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()
@@ -37,12 +37,12 @@ context('Import Quotes', () => {
         cy.get('.run').click()
 
         //check Import results
-        cy.consoleImportResult('Entity quote')
+        cy.consoleImportResultWithoutReIndex('Entity quote')
 
         //check that  Quotes were deleted
         cy.get('#menu-magento-sales-sales').find('.item-quote-index').find('a').as('goToQuotesGrid')
         cy.get('@goToQuotesGrid').click({force:true})
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('Test quote for Steve').should('not.exist')
+        cy.get('table').contains('Test quote for Steve').should('not.exist')
     })
 })
  

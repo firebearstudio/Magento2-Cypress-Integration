@@ -26,7 +26,7 @@ context('Import Req list Delete Export File Csv Sftp 4', () => {
         cy.get('@behaviorBehavior').select('delete');
 
         //specify Import Source section
-        cy.specifySftpSource('importSftp','/chroot/home/a0563af8/develop-gold.dev.firebearstudio.com/pub/media/importexport/test/var/export_requisition_list_filter.csv')
+        cy.specifySftpSource('importSftp','/home/ftpuser/magento/export_requisition_list_filter.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()
@@ -43,8 +43,8 @@ context('Import Req list Delete Export File Csv Sftp 4', () => {
         cy.loginToFrontEndPanel()
 
         //check that req list were imported
-        cy.visit('https://bcb62cd561-254704.nxcli.net/customer/account/')
-        cy.visit('https://bcb62cd561-254704.nxcli.net/requisition_list/requisition/index/')
+        cy.visitCustomerAccountFrontEnd()
+        cy.visitReqListFrontEnd()
         cy.get('table').should('not.contain','First list name')
     })
 })

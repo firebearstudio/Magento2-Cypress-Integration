@@ -30,10 +30,10 @@ context('Import Companies Add Update Xlsx Ftp 8', () => {
         //specify Import Source section
         cy.get('.type_file').find('select').as('importSourceType')
         cy.get('@importSourceType').select('xlsx');
-        cy.ftpSource('importFtp','/files/b2b_companies.xlsx')
+        cy.ftpSource('importFtp','magento/b2b_companies.xlsx')
 
         //validate Import file
-        cy.get('.source_check_button').click()
+        cy.get('.source_check_button').click({force:true})
         cy.get('.fieldset_source').contains('File validated successfully',{timeout: 60000})
 
         //save and run process

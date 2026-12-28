@@ -26,7 +26,7 @@ context('Import Shared Catalog Delete Csv Url 8', () => {
         cy.get('@behaviorBehavior').select('delete');
 
         //specify Import Source section
-        cy.urlSource('https://bcb62cd561-254704.nxcli.net/media/importexport/test/b2b_shared_catalogs.csv')
+        cy.urlSource('https://app.magelogger.com/media/importexport/test/b2b_shared_catalogs.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()

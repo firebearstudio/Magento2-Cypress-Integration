@@ -32,7 +32,7 @@ context('Export Shared Catalog 2', () => {
         cy.get('[data-index="behavior_field_shared_catalog"]').find('.admin__field-control > :nth-child(3)').find('input').click()
 
         //specify Import Source section
-        cy.specifySftpSource('exportSftp','/chroot/home/a0563af8/develop-alpha.dev.firebearstudio.com/pub/media/importexport/test/var/export_shared_catalog.csv')
+        cy.specifySftpSource('exportSftp','/home/ftpuser/magento/export_shared_catalog.csv')
 
         //check ftp connection
         cy.get('.source_check_button').click()

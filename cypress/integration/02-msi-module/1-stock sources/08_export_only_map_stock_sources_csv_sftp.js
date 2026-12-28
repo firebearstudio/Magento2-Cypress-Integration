@@ -27,7 +27,7 @@ context('Export Stock Sources Only Mapping 8', () => {
         cy.get('@fileFormat').select('csv');
 
         //specify Import Source section
-        cy.specifySftpSource('exportSftp','/chroot/home/a0563af8/develop-gold.dev.firebearstudio.com/pub/media/importexport/test/var/msi_stock_sources_only_map.csv')
+        cy.specifySftpSource('exportSftp','/home/ftpuser/magento/msi_stock_sources_only_map.csv')
 
         //check ftp connection
         cy.get('.source_check_button').click()

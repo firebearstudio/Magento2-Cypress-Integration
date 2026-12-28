@@ -26,7 +26,7 @@ context('Import Stock Sources Delete Export File 11', () => {
         cy.get('@behaviorBehavior').select('delete');
 
         //specify Import Source section
-        cy.specifySftpSource('importSftp','/chroot/home/a0563af8/develop-gold.dev.firebearstudio.com/pub/media/importexport/test/var/msi_stock_sources_filter.csv')
+        cy.specifySftpSource('importSftp','/home/ftpuser/magento/msi_stock_sources_filter.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()

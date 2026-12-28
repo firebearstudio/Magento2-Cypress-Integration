@@ -28,7 +28,7 @@ context('Import Stock Source Add Xlsx Sftp 6', () => {
         //specify Import Source section
         cy.get('.type_file').find('select').as('importSourceType')
         cy.get('@importSourceType').select('xlsx');
-        cy.ftpSource('importFtp','/files/msi_stock_source.xlsx')
+        cy.ftpSource('importFtp','magento/msi_stock_source.xlsx')
 
         //validate Import file
         cy.get('.source_check_button').click()

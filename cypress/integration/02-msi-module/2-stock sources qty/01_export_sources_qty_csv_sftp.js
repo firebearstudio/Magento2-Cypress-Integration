@@ -27,7 +27,7 @@ context('Export Stock Sources Qty Csv Sftp 1', () => {
         cy.get('@fileFormat').select('csv');
 
         //specify Import Source section
-        cy.specifySftpSource('exportSftp','/var/www/alex/files/test/export_stock_sources_qty.csv')
+        cy.specifySftpSource('exportSftp','magento/export_stock_sources_qty.csv')
 
         //check ftp connection
         cy.get('.source_check_button').click()

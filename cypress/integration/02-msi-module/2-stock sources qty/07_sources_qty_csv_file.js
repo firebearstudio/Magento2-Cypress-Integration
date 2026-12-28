@@ -26,7 +26,7 @@ context('Import Stock Sources Qty Replace Csv File 7', () => {
         cy.get('@behaviorBehavior').select('replace');
 
         //specify Import Source section
-        cy.fileSource('pub/media/importexport//m/s/msi_sources_qty_replace.csv')
+        cy.fileSource('pub/media/importexport/test/msi_sources_qty_replace.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()

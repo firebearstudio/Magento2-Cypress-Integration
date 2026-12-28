@@ -1,4 +1,4 @@
-context('Import Quotes', () => {
+context('Import Quotes Ods Dropbox 6', () => {
     it('add update - ods - dropbox - new job', () => {
         //login
         cy.loginToAdminPanel('ee')
@@ -12,7 +12,7 @@ context('Import Quotes', () => {
         cy.get('@addJobButton').click()
 
         //specify general section
-        cy.generalImportSection('Quotes Import - add update - ods - dropbox')
+        cy.generalImportSectionWithoutReIndex('Quotes Import - add update - ods - dropbox')
 
         //specify Import Settings section
         cy.get('.fieldset_settings').find('.fieldset-wrapper-title').as('fieldsetSettings')
@@ -39,6 +39,6 @@ context('Import Quotes', () => {
         cy.get('.run').click()
 
         //check Import results
-        cy.consoleImportResult('Entity quote')
+        cy.consoleImportResultWithoutReIndex('Entity quote')
     })
 })

@@ -45,13 +45,13 @@ context('Import Company Roles Add Update Csv GoogleSheet 1', () => {
         cy.loginToFrontEndPanel()
 
         //check that company roles were imported
-        cy.visit('https://bcb62cd561-254704.nxcli.net/customer/account/')
-        cy.visit('https://bcb62cd561-254704.nxcli.net/company/users/')
+        cy.visitCustomerAccountFrontEnd()
+        cy.visitCompanyUsersFrontEnd()
         cy.get('.admin__data-grid-outer-wrap').contains('john@gmail.com')
         cy.get('.admin__data-grid-outer-wrap').contains('roe@test.com')
         cy.get('.admin__data-grid-outer-wrap').contains('test@mail.com')
         cy.get('.admin__data-grid-outer-wrap').contains('roni_cost@example.com')
-        cy.visit('https://bcb62cd561-254704.nxcli.net/company/role/')
+        cy.visitCompanyRoleFrontEnd()
         cy.get('.admin__data-grid-outer-wrap').contains('Developer')
         cy.get('.admin__data-grid-outer-wrap').contains('Manager')
         cy.get('.admin__data-grid-outer-wrap').contains('Tester')

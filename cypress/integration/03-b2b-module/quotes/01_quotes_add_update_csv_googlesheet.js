@@ -1,4 +1,4 @@
-context('Import Quotes', () => {
+context('Import Quotes Add Update Csv Google Sheet 1', () => {
     it('add update - csv - google sheet - new job', () => {
         //login
         cy.loginToAdminPanel('ee')
@@ -12,7 +12,7 @@ context('Import Quotes', () => {
         cy.get('@addJobButton').click()
 
         //specify general section
-        cy.generalImportSection('Quotes Import - add update - csv - google sheet')
+        cy.generalImportSectionWithoutReIndex('Quotes Import - add update - csv - google sheet')
 
         //specify Import Settings section
         cy.get('.fieldset_settings').find('.fieldset-wrapper-title').as('fieldsetSettings')
@@ -37,13 +37,13 @@ context('Import Quotes', () => {
         cy.get('.run').click()
 
         //check Import results
-        cy.consoleImportResult('Entity quote')
+        cy.consoleImportResultWithoutReIndex('Entity quote')
 
         //check that  Quotes were added
         cy.get('#menu-magento-sales-sales').find('.item-quote-index').find('a').as('goToQuotesGrid')
         cy.get('@goToQuotesGrid').click({force:true})
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('Test quote for Doe')
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('Test quote for Steve')
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('Test quote for John')
+        cy.get('table').contains('Test quote for Doe')
+        cy.get('table').contains('Test quote for Steve')
+        cy.get('table').contains('Test quote for John')
     })
 })

@@ -45,7 +45,7 @@ context('Import Shared Catalog Add Update Csv GoogleSheet 1', () => {
         cy.get('table').contains('Shared Catalog 1',{timeout: 20000})
         cy.get('table').contains('Shared Catalog 2')
         cy.get('table').contains('Shared Catalog 1').parents('tr').contains('Select').click() 
-        cy.get('table').contains('Shared Catalog 1').parents('tr').find('ul').find('[data-repeat-index="2"]').click() 
+        cy.get('table').contains('Shared Catalog 1').parents('tr').find('ul').find('[data-repeat-index="2"]').find('a').click({force:true})
         cy.get('[data-index="name"]',{timeout: 10000}).find('input').should('have.value','Shared Catalog 1')   
         cy.get('[data-index="type"]').find('select').find('[value="0"]').should('be.selected')
         cy.get('[data-index="tax_class_id"]').find('select').find('[value="3"]').should('be.selected')

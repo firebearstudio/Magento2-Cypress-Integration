@@ -26,7 +26,7 @@ context('Import Stock Sources Qty Add Export File 3', () => {
         cy.get('@behaviorBehavior').select('append');
 
         //specify Import Source section
-        cy.specifySftpSource('importSftp','/var/www/alex/files/test/export_stock_sources_qty.csv')
+        cy.specifySftpSource('importSftp','/home/ftpuser/magento/export_stock_sources_qty.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()

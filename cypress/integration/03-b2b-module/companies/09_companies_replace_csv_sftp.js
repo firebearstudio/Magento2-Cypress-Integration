@@ -44,8 +44,8 @@ context('Import Companies Replace Csv File 9', () => {
         //check that companies have such telephones '67893' '48390' '20214'
         cy.get('#menu-magento-customer-customer').find('.item-company-index').find('a').as('goToCompanyGrid')
         cy.get('@goToCompanyGrid').click({force:true})
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('67893') 
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('48390')
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('20214')   
+        cy.get('table').contains('67893') 
+        cy.get('table').contains('48390')
+        cy.get('table').contains('20214')   
     })
 })
