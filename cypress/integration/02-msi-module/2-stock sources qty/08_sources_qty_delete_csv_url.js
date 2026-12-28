@@ -26,7 +26,7 @@ context('Import Stock Sources Qty Delete Csv Url 8', () => {
         cy.get('@behaviorBehavior').select('delete');
 
         //specify Import Source section
-        cy.urlSource('http://alex-union.dev.firebearstudio.com/media/importexport/test/msi_source_qty.csv')
+        cy.urlSource('https://app.magelogger.com/media/importexport/test/msi_source_qty.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()

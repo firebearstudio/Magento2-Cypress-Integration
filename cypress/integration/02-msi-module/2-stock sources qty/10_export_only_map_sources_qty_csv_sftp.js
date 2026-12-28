@@ -27,7 +27,7 @@ context('Export Stock Sources Qty Only Mapping 10', () => {
         cy.get('@fileFormat').select('csv');
 
         //specify Import Source section
-        cy.specifySftpSource('exportSftp','/var/www/alex/files/test/export_stock_sources_qty_only_map.csv')
+        cy.specifySftpSource('exportSftp','/home/ftpuser/magento/export_stock_sources_qty_only_map.csv')
 
         //check ftp connection
         cy.get('.source_check_button').click()

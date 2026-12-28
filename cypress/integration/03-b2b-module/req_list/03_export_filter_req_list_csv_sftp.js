@@ -31,7 +31,7 @@ context('Export Req List Filter 3', () => {
         cy.get('[data-index="behavior_field_requisition_list"]').find('.admin__field-control > :nth-child(2)').find('input').click()
 
         //specify Import Source section
-        cy.specifySftpSource('exportSftp','/chroot/home/a0563af8/develop-alpha.dev.firebearstudio.com/pub/media/importexport/test/var/export_requisition_list_filter.csv')
+        cy.specifySftpSource('exportSftp','/home/ftpuser/magento/export_requisition_list_filter.csv')
 
         //check ftp connection
         cy.get('.source_check_button').click()

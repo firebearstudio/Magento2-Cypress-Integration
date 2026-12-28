@@ -43,8 +43,8 @@ context('Import Req list Add Update Csv Google Sheet 1', () => {
         cy.loginToFrontEndPanel()
 
         //check that req list were imported
-        cy.visit('https://bcb62cd561-254704.nxcli.net/customer/account/')
-        cy.visit('https://bcb62cd561-254704.nxcli.net/requisition_list/requisition/index/')
+        cy.visitCustomerAccountFrontEnd()
+        cy.visitReqListFrontEnd()
         cy.get('table').contains('Another list')
         cy.get('table').contains('First list name')
         cy.get('table').contains('Second list name')

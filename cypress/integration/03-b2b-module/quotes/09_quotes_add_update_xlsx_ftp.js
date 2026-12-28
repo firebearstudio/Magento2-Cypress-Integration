@@ -1,4 +1,4 @@
-context('Import Quotes', () => {
+context('Import Quotes Add Update Xlsx Sftp 9', () => {
     it('add update - xlsx - ftp - new job', () => {
         //login
         cy.loginToAdminPanel('ee')
@@ -12,7 +12,7 @@ context('Import Quotes', () => {
         cy.get('@addJobButton').click()
 
         //specify general section
-        cy.generalImportSection('Quotes Import - add update - xlsx - ftp')
+        cy.generalImportSectionWithoutReIndex('Quotes Import - add update - xlsx - ftp')
        
         //specify Import Settings section
         cy.get('.fieldset_settings').find('.fieldset-wrapper-title').as('fieldsetSettings')
@@ -28,10 +28,10 @@ context('Import Quotes', () => {
         //specify Import Source section
         cy.get('.type_file').find('select').as('importSourceType')
         cy.get('@importSourceType').select('xlsx');
-        cy.ftpSource('importFtp','/files/b2b_negotiable_quotes.xlsx')
+        cy.specifySftpSource('importSftp','/home/ftpuser/magento/b2b_negotiable_quotes.xlsx')
 
         //validate Import file
-        cy.get('.source_check_button').click()
+        cy.get('.source_check_button').click({force:true})
         cy.get('.fieldset_source').contains('File validated successfully',{timeout: 60000})
 
         //save and run process
@@ -39,6 +39,6 @@ context('Import Quotes', () => {
         cy.get('.run').click()
 
         //check Import results
-        cy.consoleImportResult('Entity quote')
+        cy.consoleImportResultWithoutReIndex('Entity quote')
     })
 })

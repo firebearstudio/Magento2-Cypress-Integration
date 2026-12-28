@@ -28,7 +28,7 @@ context('Export Stock Sources Qty Json Sftp 15', () => {
         cy.get('@fileFormat').select('json',{force:true});
 
         //specify Import Source section
-        cy.specifySftpSource('exportSftp' , '/chroot/home/a0563af8/develop-gold.dev.firebearstudio.com/pub/media/importexport/test/var/export_json_products.json')
+        cy.specifySftpSource('exportSftp' , '/home/ftpuser/magento/export_json_products.json')
 
         //check ftp connection
         cy.get('.source_check_button').click({force:true})

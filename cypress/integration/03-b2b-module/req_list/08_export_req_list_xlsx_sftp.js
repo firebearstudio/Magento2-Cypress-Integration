@@ -31,7 +31,7 @@ context('Export Req List Xlsx Sftp 8', () => {
         cy.get('[data-index="behavior_field_requisition_list"]').find('.admin__field-control > :nth-child(2)').find('input').click()
     
         //specify Import Source section
-        cy.specifySftpSource('exportSftp','/chroot/home/a0563af8/develop-alpha.dev.firebearstudio.com/pub/media/importexport/test/var/b2b_req_list.xlsx')
+        cy.specifySftpSource('exportSftp','/home/ftpuser/magento/b2b_req_list.xlsx')
         
         //check ftp connection
         cy.get('.source_check_button').click()

@@ -1,4 +1,4 @@
-context('Import Quotes', () => {
+context('Import Quotes Add Update Xml File 7', () => {
     it(' add update - xml - file - new job', () => {
         //login
         cy.loginToAdminPanel('ee')
@@ -12,7 +12,7 @@ context('Import Quotes', () => {
         cy.get('@addJobButton').click()
 
         //specify general section
-        cy.generalImportSection('Quotes Import - add update - xml - file')
+        cy.generalImportSectionWithoutReIndex('Quotes Import - add update - xml - file')
 
         //specify Import Settings section
         cy.get('.fieldset_settings').find('.fieldset-wrapper-title').as('fieldsetSettings')
@@ -27,8 +27,8 @@ context('Import Quotes', () => {
 
         //specify Import Source section
         cy.get('.type_file').find('select').as('importSourceType')
-        cy.get('@importSourceType').select('xml');
-        cy.fileSource('pub/media/importexport/test/b2b_neg_quote_map.xml')
+        cy.get('@importSourceType').select('csv');
+        cy.fileSource('pub/media/importexport/test/b2b_neg_quote_map.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()
@@ -47,17 +47,10 @@ context('Import Quotes', () => {
         cy.get('tfoot').find('.addButton').as('tfoot')
         cy.get('@tfoot').click({force:true})
         cy.get('.record-2').find('.source_data_map_source_data_system').find('select').as('sourceDataSystem')
-        cy.get('@sourceDataSystem').select('name');
+        cy.get('@sourceDataSystem').select('negotiable:quote_name');
         cy.get('.record-2').find('.source_data_map_source_data_import').find('select').as('sourceDataImport')
-        cy.get('@sourceDataImport').select('name_map');
-
-        cy.get('tfoot').find('.addButton').as('tfoot')
-        cy.get('@tfoot').click({force:true})
-        cy.get('.record-3').find('.source_data_map_source_data_system').find('select').as('sourceDataSystem')
-        cy.get('@sourceDataSystem').select('quote_name');
-        cy.get('.record-3').find('.source_data_map_source_data_import').find('select').as('sourceDataImport')
-        cy.get('@sourceDataImport').select('quote_name_map');
-        cy.get('.record-3').find('.source_data_map_source_data_replace').find('input')
+        cy.get('@sourceDataImport').select('negotiable:quote_name_map');
+        cy.get('.record-2').find('.source_data_map_source_data_replace').find('input')
             .type('Name')
             .should('have.value', 'Name')
 
@@ -66,12 +59,12 @@ context('Import Quotes', () => {
         cy.get('.run').click()
 
         //check Import results
-        cy.consoleImportResult('Entity quote')
+        cy.consoleImportResultWithoutReIndex('Entity quote')
 
-        //check that type's value was changed
-        cy.get('#menu-magento-catalog-catalog').find('.item-shared-list').find('a').as('goToSharedCatalogGrid')
-        cy.get('@goToSharedCatalogGrid').click({force:true})
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('Test quote for Steve').should('not.exist')
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('Name')
+        //check that name's value was changed
+        cy.get('#menu-magento-sales-sales').find('.item-quote-index').find('a').as('goToQuotesGrid')
+        cy.get('@goToQuotesGrid').click({force:true})
+        cy.get('table').contains('Test quote for Steve').should('not.exist')
+        cy.get('table').contains('Name')
     })
 })

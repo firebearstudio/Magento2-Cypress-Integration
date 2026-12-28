@@ -28,7 +28,7 @@ context('Import Req list Replace Xml Sftp 11', () => {
         //specify Import Source section
         cy.get('.type_file').find('select').as('importSourceType')
         cy.get('@importSourceType').select('xml');
-        cy.specifySftpSource('importSftp','/chroot/home/a0563af8/develop-gold.dev.firebearstudio.com/pub/media/importexport/test/var/b2b_req_list.xml')
+        cy.specifySftpSource('importSftp','/home/ftpuser/magento/b2b_req_list.xml')
 
         //validate Import file
         cy.get('.source_check_button').click()
@@ -45,8 +45,8 @@ context('Import Req list Replace Xml Sftp 11', () => {
         cy.loginToFrontEndPanel()
 
         //check that req list were imported
-        cy.visit('https://bcb62cd561-254704.nxcli.net/customer/account/')
-        cy.visit('https://bcb62cd561-254704.nxcli.net/requisition_list/requisition/index/')
+        cy.visitCustomerAccountFrontEnd()
+        cy.visitReqListFrontEnd()
         cy.get('table').contains('Another list')
         cy.get('table').contains('First list name')
         cy.get('table').contains('Second list name')
@@ -59,7 +59,7 @@ context('Import Req list Replace Xml Sftp 11', () => {
         cy.get('table').contains('24-MB04')
         cy.get('table').contains('24-MB05')
         cy.get('table').contains('24-MB06')
-        cy.go('back')
+        cy.visitReqListFrontEnd()
         cy.get('[data-repeat-index="1"]').find('a',{timeout: 10000}).click()
         cy.get('table').contains('24-MB01')
         cy.get('table').contains('24-MB02')
@@ -67,7 +67,7 @@ context('Import Req list Replace Xml Sftp 11', () => {
         cy.get('table').contains('24-MB04')
         cy.get('table').contains('24-MB05')
         cy.get('table').contains('24-MB06')
-        cy.go('back')
+        cy.visitReqListFrontEnd()
         cy.get('[data-repeat-index="2"]').find('a',{timeout: 10000}).click()
         cy.get('table').contains('TST-Conf-Simp-S-Gray')
         cy.get('table').contains('TST-Conf-Simp-M-Purple')

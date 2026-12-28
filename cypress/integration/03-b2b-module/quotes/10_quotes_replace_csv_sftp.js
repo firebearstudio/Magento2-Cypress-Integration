@@ -1,4 +1,4 @@
-context('Import quotes', () => {
+context('Import quotes Csv File Replace 10', () => {
     it('quote - csv - file - new job', () => {
         //login
         cy.loginToAdminPanel('ee')
@@ -12,7 +12,7 @@ context('Import quotes', () => {
         cy.get('@addJobButton').click()
 
         //specify general section
-        cy.generalImportSection('quotes Import - replace - csv - file')
+        cy.generalImportSectionWithoutReIndex('Quotes Import - replace - csv - file')
 
         //specify Import Settings section
         cy.get('.fieldset_settings').find('.fieldset-wrapper-title').as('fieldsetSettings')
@@ -37,11 +37,11 @@ context('Import quotes', () => {
         cy.get('.run').click()
 
         //check Import results
-        cy.consoleImportResult('Entity quote')
+        cy.consoleImportResultWithoutReIndex('Entity quote')
 
         //check that quotess have only Public type
         cy.get('#menu-magento-sales-sales').find('.item-quote-index').find('a').as('goToQuotesGrid')
         cy.get('@goToQuotesGrid').click({force:true})
-        cy.get('[data-bind="text: $col.getLabel($row())"]').contains('Google')
+        cy.get('table').contains('Google')
     })
 })

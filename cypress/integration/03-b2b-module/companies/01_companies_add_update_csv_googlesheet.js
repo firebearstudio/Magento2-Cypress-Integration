@@ -44,7 +44,7 @@ context('Import Companies Add Update Csv Googlesheet 1', () => {
         //check that  companies were added
         cy.get('#menu-magento-customer-customer').find('.item-company-index').find('a').as('goToCompaniesGrid')
         cy.get('@goToCompaniesGrid').click({force:true})
-        cy.get('table').contains('FireBear')
+        cy.get('table',{timeout: 10000}).contains('FireBear',{timeout: 60000})
         cy.get('table').contains('Microsoft')
         cy.get('table').contains('Apple')
 
@@ -59,7 +59,7 @@ context('Import Companies Add Update Csv Googlesheet 1', () => {
         cy.get('.admin__data-grid-wrap').contains('Edit').click({force:true})
        
         //check that email was imported 
-        cy.get('[name="general[company_email]"]').should('have.value','email@firebear.com')
+        cy.get('[name="general[company_email]"]',{timeout: 10000}).should('have.value','email@firebear.com')
 
         //check that Acount Information was imported 
         cy.get('[data-index="information"]').find('.admin__page-nav-item-messages').click({force:true})
@@ -92,18 +92,18 @@ context('Import Companies Add Update Csv Googlesheet 1', () => {
         cy.get('.admin__scope-old').contains('$10,000.00')
         cy.get('.admin__scope-old').contains('$10,067.00')
         cy.get('.admin__scope-old').contains('$67.00')
-        cy.get('[data-index="company_credit"]').find('table').contains('$10,000.00')
-        cy.get('[data-index="company_credit"]').find('table').contains('$10,067.00')
-        cy.get('[data-index="company_credit"]').find('table').contains('$67.00')
+        cy.get('[data-index="company_credit"]').find('.credit-balance-price').contains('$10,000.00')
+        cy.get('[data-index="company_credit"]').find('.credit-balance-price').contains('$10,067.00')
+        cy.get('[data-index="company_credit"]').find('.credit-balance-price').contains('$67.00')
         cy.get('[data-index="credit_limit"]').find('input').should('have.value','67.00')
         cy.get('[data-index="exceed_limit"]').find('[value="true"]')
 
         //check that Advanced Settings was imported 
         cy.get('[data-index="settings"]').find('.admin__page-nav-item-messages').click({force:true})
-        cy.get('[data-index="is_quote_enabled"]').find('[value="true"]')
+        cy.get('[data-index="extension_attributes.quote_config.is_quote_enabled"]').find('[value="true"]')
 
         //reset filter
         cy.get('#back').click({force:true})
-        cy.get('.admin__data-grid-filters-current').contains('Clear all').click()  
+        cy.get('.admin__current-filters-actions-wrap > .action-tertiary').click({force:true})
     })
 })

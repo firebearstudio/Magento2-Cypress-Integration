@@ -28,7 +28,7 @@ context('Import Company Roles Add Update Csv Sftp  2', () => {
         cy.get('@behaviorBehavior').select('add_update');
 
         //specify Import Source section
-        cy.specifySftpSource('importSftp','/chroot/home/a0563af8/develop-gold.dev.firebearstudio.com/pub/media/importexport/test/b2b_company_roles_test.csv')
+        cy.specifySftpSource('importSftp','/home/ftpuser/magento/b2b_company_roles_test.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()

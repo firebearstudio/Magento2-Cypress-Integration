@@ -47,7 +47,7 @@ context('Import Stock Sources Replace Csv File 7', () => {
         cy.get('table').contains('old-warehouse')
 
         //checking Msi-new-warehouse General section
-        cy.get('[data-repeat-index="2"]',{timeout: 10000}).find('.action-menu-item').click({force:true})
+        cy.get('[data-repeat-index="2"]',{timeout: 10000}).find('.action-menu-item').contains('Edit').click({force:true})
         cy.get('[data-index="name"]').find('input').should('have.value', 'New Warehouse')
         cy.get('[data-index="source_code"]').find('input').should('have.value', 'new-warehouse')
         cy.get('[data-index="enabled"]').find('[value="1"]')

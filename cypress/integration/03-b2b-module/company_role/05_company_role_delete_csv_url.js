@@ -28,7 +28,7 @@ context('Import Company Roles Delete Csv Url 5 ', () => {
         cy.get('@behaviorBehavior').select('delete');
 
         //specify Import Source section
-        cy.urlSource('https://48a8a91726-1275736.nxcli.net/media/importexport/test/b2b_company_roles_test.csv')
+        cy.urlSource('https://app.magelogger.com/media/importexport/test/b2b_company_roles_test.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()
@@ -45,8 +45,8 @@ context('Import Company Roles Delete Csv Url 5 ', () => {
         cy.loginToFrontEndPanel()
 
         //check that company roles were deleted
-        cy.visit('https://bcb62cd561-254704.nxcli.net/customer/account/')
-        cy.visit('https://bcb62cd561-254704.nxcli.net/company/role/')
+        cy.visitCustomerAccountFrontEnd()
+        cy.visitCompanyRoleFrontEnd()
         cy.get('.admin__data-grid-outer-wrap').should('not.contain','Developer')
         cy.get('.admin__data-grid-outer-wrap').should('not.contain','Manager')
         cy.get('.admin__data-grid-outer-wrap').should('not.contain','Tester')

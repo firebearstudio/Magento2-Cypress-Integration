@@ -26,7 +26,7 @@ context('Import Stock Sources Import Export File 12', () => {
         cy.get('@behaviorBehavior').select('append');
 
         //specify Import Source section
-        cy.specifySftpSource('importSftp','/chroot/home/a0563af8/develop-gold.dev.firebearstudio.com/pub/media/importexport/test/var/msi_stock_sources.csv')
+        cy.specifySftpSource('importSftp','/home/ftpuser/magento/msi_stock_sources.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()
@@ -47,7 +47,7 @@ context('Import Stock Sources Import Export File 12', () => {
         cy.get('table').contains('old-warehouse')
 
         //checking Msi-new-warehouse General section
-        cy.get('[data-repeat-index="2"]',{timeout: 10000}).find('.action-menu-item').click({force:true})
+        cy.get('[data-repeat-index="2"]',{timeout: 10000}).find('.action-menu-item').contains('Edit').click({force:true})
         cy.get('[data-index="name"]').find('input').should('have.value', 'New Warehouse')
         cy.get('[data-index="source_code"]').find('input').should('have.value', 'new-warehouse')
         cy.get('[data-index="enabled"]').find('[value="1"]')

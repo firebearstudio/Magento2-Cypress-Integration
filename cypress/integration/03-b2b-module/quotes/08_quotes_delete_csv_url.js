@@ -1,4 +1,4 @@
-context('Import Quotes', () => {
+context('Import Quotes Delete Csv Url 8', () => {
     it('delete - csv - url - new job', () => {
         //login
         cy.loginToAdminPanel('ee')
@@ -12,7 +12,7 @@ context('Import Quotes', () => {
         cy.get('@addJobButton').click()
 
         //specify general section
-        cy.generalImportSection('Quotes Import - delete - csv - url')
+        cy.generalImportSectionWithoutReIndex('Quotes Import - delete - csv - url')
 
         //specify Import Settings section
         cy.get('.fieldset_settings').find('.fieldset-wrapper-title').as('fieldsetSettings')
@@ -26,7 +26,7 @@ context('Import Quotes', () => {
         cy.get('@behaviorBehavior').select('delete');
 
         //specify Import Source section
-        cy.urlSource('http://alex-union.dev.firebearstudio.com/media/importexport/test/b2b_negotiable_quotes.csv')
+        cy.urlSource('https://app.magelogger.com/media/importexport/test/b2b_negotiable_quotes.csv')
 
         //validate Import file
         cy.get('.source_check_button').click()
@@ -37,6 +37,6 @@ context('Import Quotes', () => {
         cy.get('.run').click()
 
         //check Import results
-        cy.consoleImportResult('Entity quote')
+        cy.consoleImportResultWithoutReIndex('Entity quote')
     })
 })
